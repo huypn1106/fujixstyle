@@ -4,7 +4,7 @@ import dataRaw from './data.json';
 import fujiLogo from './assets/fujifilm-logo.svg'; 
 
 // --- Types ---
-type RecipeSettings = Record<string, string>;
+type RecipeSettings = Record<string, string | undefined>;
 type Recipe = {
   title: string;
   url: string;
@@ -29,7 +29,7 @@ export const Gallery = () => {
       // Group Monochrome variants together
       if (sim.startsWith('Monochrome')) return 'Monochrome';
       return sim;
-    }).filter(Boolean));
+    }).filter((sim): sim is string => !!sim));
     return ['All', ...Array.from(sims).sort()];
   }, []);
 
